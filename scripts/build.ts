@@ -1,6 +1,7 @@
 import { consola } from 'consola';
 import { readJSONSync, writeJSONSync } from 'fs-extra';
 import { cloneDeep, merge, uniqBy } from 'lodash-es';
+import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { formatAndCheckSchema } from './check';
@@ -26,7 +27,7 @@ const build = async () => {
       for (const locale of config.outputLocales) {
         if (!list[locale]) list[locale] = [];
         const localeFilePath = resolve(localesDir, file.name.replace('.json', `.${locale}.json`));
-        const localeData = readJSONSync(localeFilePath);
+        const localeData = existsSync(localeFilePath) ? readJSONSync(localeFilePath) : {};
         list[locale].push(merge(cloneDeep(plugin), localeData));
       }
     }
